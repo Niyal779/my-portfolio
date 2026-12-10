@@ -56,7 +56,7 @@ img{max-width:100%;display:block}
 canvas#galaxy{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 
 /* AI MODE */
-#aiModeBtn{position:fixed;right:1.5rem;bottom:1.5rem;z-index:150;display:flex;align-items:center;gap:.4rem;padding:.6rem .85rem;border:1px solid rgba(139,92,246,.45);border-radius:999px;background:linear-gradient(135deg,#7c3aed,#db2777);color:#fff;font:600 .78rem Inter,sans-serif;box-shadow:0 8px 28px rgba(124,58,237,.35);cursor:pointer;transition:transform .2s,box-shadow .2s}
+#aiModeBtn{position:fixed;right:1rem;bottom:1rem;z-index:250;min-height:42px;display:flex;align-items:center;justify-content:center;gap:.45rem;padding:.55rem .9rem;border:1px solid rgba(255,255,255,.3);border-radius:999px;background:linear-gradient(135deg,#7c3aed,#db2777);color:#fff;font:700 .8rem Inter,sans-serif;box-shadow:0 8px 24px rgba(124,58,237,.42);cursor:pointer;touch-action:manipulation;pointer-events:auto;transition:transform .2s,box-shadow .2s}
 #aiModeBtn:hover{transform:translateY(-3px);box-shadow:0 12px 34px rgba(124,58,237,.5)}
 #aiPanel{position:fixed;inset:0;z-index:300;display:none;align-items:center;justify-content:center;padding:1rem;background:rgba(0,0,0,.65);backdrop-filter:blur(8px)}
 #aiPanel.open{display:flex}
@@ -68,7 +68,7 @@ canvas#galaxy{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-e
 .ai-msg{max-width:88%;padding:.8rem 1rem;border-radius:16px;line-height:1.6;font-size:.92rem;white-space:pre-wrap;overflow-wrap:anywhere}.ai-msg.bot{align-self:flex-start;background:var(--w06);border:1px solid var(--border)}.ai-msg.user{align-self:flex-end;color:#fff;background:linear-gradient(135deg,#7c3aed,#db2777)}
 .ai-suggestions{padding:.1rem 1.1rem .8rem;display:flex;gap:.5rem;overflow:auto}.ai-suggestions button{white-space:nowrap;border:1px solid rgba(139,92,246,.35);border-radius:999px;padding:.5rem .75rem;background:rgba(139,92,246,.1);color:var(--text);font:500 .78rem Inter,sans-serif;cursor:pointer}
 .ai-form{display:flex;gap:.6rem;padding:1rem 1.1rem;border-top:1px solid var(--border)}#aiInput{flex:1;min-width:0;padding:.85rem 1rem;border:1px solid var(--border);border-radius:14px;background:var(--bg-main);color:var(--text);font:inherit;outline:none}#aiInput:focus{border-color:var(--purple)}#aiSend{width:46px;border:0;border-radius:14px;background:var(--g1);color:#fff;cursor:pointer;font-size:1rem}
-@media(max-width:520px){#aiModeBtn{right:1rem;bottom:1rem}.ai-window{height:92dvh;border-radius:18px}}
+@media(max-width:520px){#aiModeBtn{right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom,0px));min-height:44px;padding:.6rem .9rem;font-size:.82rem}.ai-window{height:92dvh;border-radius:18px}}
 
 /* RESEARCH */
 .research-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:1.4rem;max-width:1120px;margin:0 auto}
@@ -806,7 +806,7 @@ body{transition:background-color .3s,color .3s}
 </section>
 
 <!-- AI MODE CHAT -->
-<button id="aiModeBtn" type="button" aria-haspopup="dialog" aria-controls="aiPanel" aria-label="Ask Niyal's AI"><i class="fas fa-wand-magic-sparkles"></i> Ask Niyal's AI</button>
+<button id="aiModeBtn" type="button" aria-haspopup="dialog" aria-controls="aiPanel" aria-label="Ask Niyal's AI" title="Ask Niyal's AI"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i><span>Ask Niyal's AI</span></button>
 <section id="aiPanel" role="dialog" aria-modal="true" aria-label="Ask Niyal's AI assistant">
   <div class="ai-window">
     <div class="ai-head"><div class="ai-title"><img class="ai-avatar" src="niyalll.jpeg" alt="Niyal Rahaman"><div><strong>Niyal's AI</strong><small>Ask me about Niyal</small></div></div><button id="aiClose" type="button" aria-label="Close AI mode">×</button></div>
@@ -866,7 +866,7 @@ body{transition:background-color .3s,color .3s}
   </div>
 </footer>
 
-<button id="toTop" aria-label="Back to top"><svg viewBox="0 0 48 48" aria-hidden="true"><circle class="trk" cx="24" cy="24" r="21"/><circle class="prg" cx="24" cy="24" r="21"/></svg><i class="fas fa-arrow-up"></i></button>
+<button id="toTop" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
 
 <script>
 /* Loader */
@@ -1054,7 +1054,7 @@ function countUp(el){
 
 /* scroll-linked effects: progress, parallax, back-to-top */
 (function(){
-  const bar=document.getElementById('progress'),top=document.getElementById('toTop'),ring=top.querySelector('.prg');
+  const bar=document.getElementById('progress'),top=document.getElementById('toTop');
   const hl=document.querySelector('.hero-left'),hr=document.querySelector('.hero-right'),hint=document.querySelector('.scroll-hint');
   const ab=document.querySelector('.about-visual img'),cta=document.querySelector('.cta-section');
   let tick=false;
@@ -1062,7 +1062,6 @@ function countUp(el){
     tick=false;
     const y=scrollY,vh=innerHeight,max=Math.max(1,document.documentElement.scrollHeight-vh),p=Math.min(1,y/max);
     bar.style.transform='scaleX('+p+')';
-    ring.style.strokeDashoffset=132*(1-p);
     top.classList.toggle('show',y>700);
     if(RM)return;
     if(innerWidth>1024){
