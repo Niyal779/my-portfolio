@@ -163,6 +163,7 @@ nav.desktop{display:flex;align-items:center;gap:.15rem}
 .hero-cta{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:1.8rem}
 .socials{display:flex;gap:.6rem;flex-wrap:wrap}
 .soc{width:44px;height:44px;border-radius:12px;background:var(--w04);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--text2);font-size:1.1rem;transition:all .3s}
+.soc img.brand-logo,.f-social img.brand-logo{width:18px;height:18px;object-fit:contain;flex:0 0 18px}
 .soc:hover{color:#fff;background:var(--g1);transform:translateY(-4px);border-color:transparent}
 .hero-right{position:relative;height:640px;display:flex;align-items:center;justify-content:center;z-index:2}
 .photo-card{position:relative;width:300px;height:370px;border-radius:28px;padding:3px;background:conic-gradient(from 0deg,var(--purple),var(--pink),var(--cyan),var(--purple));box-shadow:0 30px 80px rgba(139,92,246,.25)}
@@ -250,6 +251,10 @@ nav.desktop{display:flex;align-items:center;gap:.15rem}
 .course-img span{position:relative;z-index:1;transition:transform .4s}
 .course-card:hover .course-img span{transform:scale(1.2) rotate(-6deg)}
 .course-body{padding:1.6rem;display:flex;flex-direction:column;flex:1}
+.course-techs{display:flex;flex-wrap:wrap;gap:.38rem;margin:.55rem 0 .2rem}
+.course-tech{display:inline-flex;align-items:center;padding:.25rem .55rem;border:1px solid rgba(139,92,246,.22);border-radius:8px;background:rgba(139,92,246,.1);color:#c4b5fd;font-size:.67rem;font-weight:700;line-height:1.2}
+.course-card .project-source{align-self:flex-start;min-height:30px;margin-top:.8rem;padding:.38rem .68rem;border-radius:9px;font-size:.7rem;line-height:1.1;gap:.35rem;box-shadow:none}
+.course-card .project-source:hover{transform:translateY(-2px)}
 .course-cat{display:inline-block;align-self:flex-start;padding:.35rem .8rem;border-radius:8px;font-size:.7rem;font-weight:700;margin-bottom:.9rem;text-transform:uppercase;letter-spacing:.5px;background:rgba(102,126,234,.15);color:#8da2ff}
 .course-card:nth-child(7n+2) .course-cat{background:rgba(240,147,251,.15);color:#f093fb}
 .course-card:nth-child(7n+3) .course-cat{background:rgba(79,172,254,.15);color:#4facfe}
@@ -910,6 +915,70 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(footerProject){const li=document.createElement('li');li.innerHTML='<a href="#research">Research</a>';footerProject.closest('li').after(li)}
 })();
 
+(function(){
+  const grid=document.querySelector('#projects .courses-grid');
+  if(!grid||grid.querySelector('[data-project="ride-city"]'))return;
+  const card=document.createElement('article');
+  card.className='course-card rv';card.dataset.project='ride-city';
+  card.innerHTML='<div class="course-img"><span><i class="fas fa-car-side" aria-hidden="true"></i></span></div><div class="course-body"><span class="course-cat">Project</span><h3>Ride City</h3><p>Explore the Ride City project source code on GitHub.</p><a class="btn btn-secondary" href="https://github.com/Niyal779/Ride-City" target="_blank" rel="noopener noreferrer">View Source Code <i class="fab fa-github" aria-hidden="true"></i></a></div>';
+  grid.appendChild(card);
+})();
+
+(function(){
+  const grid=document.querySelector('#projects .courses-grid');
+  if(!grid||grid.querySelector('[data-project="selenium-testing"]'))return;
+  const card=document.createElement('article');
+  card.className='course-card rv';card.dataset.project='selenium-testing';
+  card.innerHTML='<div class="course-img"><span><i class="fas fa-vial" aria-hidden="true"></i></span></div><div class="course-body"><span class="course-cat">QA Automation</span><h3>Selenium Testing</h3><p>Java, Selenium WebDriver, and JUnit 5 browser automation tests for a Travel Guide application.</p><a class="btn btn-secondary" href="https://github.com/Niyal779/Selenium-Testing" target="_blank" rel="noopener noreferrer">View Source Code <i class="fab fa-github" aria-hidden="true"></i></a></div>';
+  grid.appendChild(card);
+})();
+
+(function(){
+  const grid=document.querySelector('#projects .courses-grid');if(!grid)return;
+  const items=[
+    {key:'ride-city',match:['ridecity'],title:'Ride City',category:'Project',description:'Explore the Ride City project source code on GitHub.',url:'https://github.com/Niyal779/Ride-City',tech:['HTML','CSS','JavaScript','PHP']},
+    {key:'selenium-testing',match:['seleniumtesting','travelguidetesting'],title:'Selenium Testing',category:'QA Automation',description:'Java, Selenium WebDriver, and JUnit 5 browser automation tests for a Travel Guide application.',url:'https://github.com/Niyal779/Selenium-Testing',tech:['Java','Selenium','JUnit 5']},
+    {key:'tic-tac-toe',match:['tictactoe'],title:'Tic-Tac-Toe Game',category:'JavaScript',description:'A browser-based Tic-Tac-Toe game made with HTML, CSS, and JavaScript.',url:'https://github.com/Niyal779/Tic-Tac-Toe-Game',tech:['HTML','CSS','JavaScript']},
+    {key:'client-portfolio',match:['clientportfolio','advocatenahid','portfoliowebsite'],title:'Client Portfolio Website',category:'Web Development',description:'A client portfolio website project. View the source code on GitHub.',url:'https://github.com/Niyal779/advocate-nahid-site',tech:['HTML']},
+    {key:'online-jersey-shop',match:['jersey'],title:'Online Jersey Shop Management System',category:'Java',description:'A Java-based online jersey shop management system.',url:'https://github.com/Niyal779/online-jersey-shop-management-system',tech:['Java']},
+    {key:'snake-game',match:['snake'],title:'Snake Game',category:'JavaScript',description:'A browser-based Snake game built with JavaScript.',url:'https://github.com/Niyal779/snake-game',tech:['JavaScript']}
+  ];
+  const cards=()=>[...grid.querySelectorAll('.course-card')];
+  function addCard(item){
+    let card=cards().find(c=>{const h=c.querySelector('h3');const name=(h?h.textContent:'').toLowerCase().replace(/[^a-z0-9]/g,'');return item.match.some(k=>name.includes(k))});
+    if(!card){card=document.createElement('article');card.className='course-card rv';card.dataset.project=item.key;card.innerHTML='<div class="course-img"><span><i class="fas fa-code" aria-hidden="true"></i></span></div><div class="course-body"><span class="course-cat"></span><h3></h3><p></p></div>';card.querySelector('.course-cat').textContent=item.category;card.querySelector('h3').textContent=item.title;card.querySelector('p').textContent=item.description;grid.appendChild(card)}
+    let link=[...card.querySelectorAll('a')].find(a=>/github\.com/i.test(a.href)||/source|github|code/i.test(a.textContent));
+    if(!link){link=document.createElement('a');link.className='btn btn-secondary project-source';link.innerHTML='Source Code <i class="fab fa-github" aria-hidden="true"></i>';card.querySelector('.course-body').appendChild(link)}
+    link.href=item.url;link.target='_blank';link.rel='noopener noreferrer';link.classList.add('project-source');link.setAttribute('aria-label','View '+item.title+' source code on GitHub');
+    if(!link.textContent.toLowerCase().includes('source'))link.innerHTML='Source Code <i class="fab fa-github" aria-hidden="true"></i>';
+    if(item.tech.length&&['ride-city','selenium-testing'].includes(item.key)){let tags=card.querySelector('.course-techs');if(!tags){tags=document.createElement('div');tags.className='course-techs'}tags.replaceChildren(...item.tech.map(name=>{const tag=document.createElement('span');tag.className='course-tech';tag.textContent=name;return tag}));const description=card.querySelector('.course-body p');if(description)description.after(tags);else card.querySelector('.course-body').prepend(tags)}
+  }
+  items.forEach(addCard);
+  grid.querySelectorAll('a').forEach(a=>{if(/github\.com/i.test(a.href)||/view source code/i.test(a.textContent)){a.classList.add('project-source');if(a.textContent.toLowerCase().includes('view source code'))a.innerHTML='Source Code <i class="fab fa-github" aria-hidden="true"></i>'}});
+  const ordered=cards(),withSource=[],withoutSource=[];
+  ordered.forEach(card=>{const hasSource=[...card.querySelectorAll('a')].some(a=>/github\.com/i.test(a.href)||a.classList.contains('project-source'));(hasSource?withSource:withoutSource).push(card)});
+  [...withSource,...withoutSource].forEach(card=>grid.appendChild(card));
+})();
+
+(function(){
+  const brands={
+    facebook:{classes:['fa-facebook','fa-facebook-f'],color:'1877F2'},
+    linkedin:{classes:['fa-linkedin','fa-linkedin-in'],color:'0A66C2'},
+    github:{classes:['fa-github'],color:'FFFFFF'},
+    whatsapp:{classes:['fa-whatsapp'],color:'25D366'},
+    instagram:{classes:['fa-instagram'],color:'E4405F'}
+  };
+  document.querySelectorAll('.soc i,.f-social i').forEach(icon=>{
+    const brand=Object.entries(brands).find(([,data])=>data.classes.some(c=>icon.classList.contains(c)));
+    if(!brand)return;
+    const [name,data]=brand,img=document.createElement('img'),fallback=icon.cloneNode(true);
+    img.className='brand-logo';img.width=18;img.height=18;img.alt='';img.setAttribute('aria-hidden','true');img.decoding='async';
+    img.src='https://cdn.simpleicons.org/'+name+'/'+data.color+'?viewbox=auto';
+    img.onerror=()=>img.replaceWith(fallback);
+    icon.replaceWith(img);
+  });
+})();
+
 /* Header scroll + active link */
 const header=document.getElementById('main-header');
 const links=[...document.querySelectorAll('nav.desktop .nav-link')];
@@ -1117,12 +1186,14 @@ document.querySelectorAll('.gslider').forEach(sl=>{
     {keys:['tic tac toe','tic-tac-toe','tictactoe'],answer:'Niyal created a browser-based Tic-Tac-Toe game using HTML, CSS, and JavaScript.'},
     {keys:['smart push rehab','stroke rehabilitation','rehabilitation','esp32','force/angle','force angle'],answer:'Smart Push Rehab is a sensor-based tangible user interface concept for stroke rehabilitation. Niyal prepared project documentation and system design for a hybrid physical-digital tool with force and angle tracking, real-time ESP32 feedback, and a web dashboard. The project was guided by Prof. Khandaker Tabin Hasan, PhD.'},
     {keys:['niyalgpt','gemini','chatbot','ai chatbot','assistant personalities'],answer:'NiyalGPT is Niyal’s full-stack AI chatbot project built with the Gemini API. It includes chat history, custom assistant personalities, and Markdown/code rendering.'},
-    {keys:['snake','snake game'],answer:'Niyal created a browser-based Snake game using JavaScript.'},
+    {keys:['snake','snake game'],answer:'Niyal created a browser-based Snake game using JavaScript. Source code: github.com/Niyal779/snake-game.'},
     {keys:['travel guide','travel information'],answer:'Niyal created a PHP-based Travel Guide project related to travel information.'},
     {keys:['client portfolio','portfolio website','website using html'],answer:'Niyal created a client portfolio website using HTML.'},
     {keys:['smart local service','home service','home solutions','trello','user stories','project backlog'],answer:'Smart Local Service Management for Trusted Home Solutions is a software engineering project covering admin, employee, and customer workflows. Niyal managed its project backlog, user stories, and test cases using Trello.'},
     {keys:['study planner','study planning','ai-based study','ai based study','analytics','authentication'],answer:'Niyal developed an AI-Based Study Planner web application with user authentication, a dashboard, analytics, and settings features.'},
-    {keys:['all projects','list projects','projects','project list','what has he built'],answer:'Niyal’s CV describes these projects: UniRent, an SRS for a student rental platform with identity verification and deposit protection; an Online Jersey Shop Management System built with Java; browser-based Tic-Tac-Toe and Snake games; Smart Push Rehab, an HCI/IoT rehabilitation concept using force and angle tracking, ESP32 feedback, and a web dashboard; NiyalGPT, a Gemini API chatbot with chat history and custom assistant personalities; a PHP Travel Guide; an HTML client portfolio; Smart Local Service Management, covering home-service workflows with Trello backlogs, user stories, and test cases; and an AI-Based Study Planner with authentication, dashboard, analytics, and settings.'},
+    {keys:['ride city'],answer:'Ride City is one of Niyal’s projects. Its source code is available on GitHub at github.com/Niyal779/Ride-City.'},
+    {keys:['selenium testing','travel guide testing','selenium webdriver','browser automation'],answer:'Selenium Testing is Niyal’s browser automation testing project for a Travel Guide application. It uses Java, Selenium WebDriver, and JUnit 5, with tests for features such as login, registration, search, comments, and the travel cost calculator. Its source code is on GitHub at github.com/Niyal779/Selenium-Testing.'},
+    {keys:['all projects','list projects','projects','project list','what has he built'],answer:'Niyal’s projects include UniRent, an SRS for a student rental platform with identity verification and deposit protection; an Online Jersey Shop Management System built with Java; browser-based Tic-Tac-Toe and Snake games; Smart Push Rehab, an HCI/IoT rehabilitation concept using force and angle tracking, ESP32 feedback, and a web dashboard; NiyalGPT, a Gemini API chatbot with chat history and custom assistant personalities; a PHP Travel Guide; an HTML client portfolio; Smart Local Service Management, covering home-service workflows with Trello backlogs, user stories, and test cases; an AI-Based Study Planner with authentication, dashboard, analytics, and settings; Ride City; and Selenium Testing, a Java/Selenium/JUnit 5 test suite for a Travel Guide application.'},
     {keys:['programming language','programming languages','technical skill','technical skills','tech stack','what can he code'],answer:'Niyal lists C, C++, C#, Java, Python, JavaScript, PHP, SQL, HTML, and CSS. His project experience also includes Gemini API, ESP32, HCI/IoT concepts, and web development.'},
     {keys:['computer skill','computer skills','office','photoshop','google workspace','canva','wordpress'],answer:'His computer skills include MS Word, MS Excel, MS PowerPoint, Photoshop, Google Workspace, Canva, and WordPress.'},
     {keys:['technical tool','technical tools','tools','software','jira','selenium','wireshark','kali'],answer:'His listed technical tools include GitHub, Visual Studio, SQL Server, Oracle, Code::Blocks, Notepad++, MATLAB, Jira, Trello, Selenium, Kali Linux, Cisco Packet Tracer, Wireshark, and AutoCAD.'},
@@ -1196,7 +1267,19 @@ async function submitForm(){
 }
 </script>
 <script>
-(function(){const d=document.querySelector('.hero-desc');if(d)d.textContent='Aspiring full-stack developer with interests in SQA and SRE, passionate about building responsive, dynamic web applications and robust software systems. I turn ideas into real-world solutions through clean, meaningful code.'})();
+(function(){
+  const hero=document.querySelector('.hero-desc');
+  if(hero)hero.textContent='Aspiring full-stack developer with interests in SQA and SRE, passionate about building responsive, dynamic web applications and robust software systems. I turn ideas into real-world solutions through clean, meaningful code.';
+  function updateFocus(){
+    document.querySelectorAll('h1,h2,h3,h4,h5,h6').forEach(h=>{if(/open\s*source/i.test(h.textContent.trim()))h.textContent='SQA & SRE'});
+    const desc='I focus on Software Quality Assurance (SQA)—testing software and improving its quality—and Site Reliability Engineering (SRE)—keeping services reliable, available, and maintainable.';
+    const p=[...document.querySelectorAll('p')].find(el=>/contributing to open.source projects on github/i.test(el.textContent.replace(/\s+/g,' ').trim()));
+    if(p)p.textContent=desc;
+    const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let node;
+    while(node=walker.nextNode())if(node.nodeValue.trim()==='Open Source')node.nodeValue='SQA & SRE';
+  }
+  updateFocus();requestAnimationFrame(updateFocus);setTimeout(updateFocus,250);
+})();
 </script>
 </body>
 </html>
